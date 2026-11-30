@@ -1,22 +1,75 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sign-up | Lab Management system</title>
-</head>
-<body>
+  </head>
+  <body>
     <div class="page">
-        <div class="page-label">
-            Sign up
+      <div class="page-label">Sign up</div>
+
+      <section class="hero">
+        <div class="welcome">
+          <p>Welcome to</p>
+          <h1>Lab Management System</h1>
         </div>
 
-        <section class="hero">
-            <div class="welcome">
-                <p>Welcome to</p>
-                <h1>Lab Management System</h1>
-            </div>
-        </section>
+        <form action="#" class="signup-card" method="post">
+          <h2>Sign up</h2>
+          <input
+            type="text"
+            name="name"
+            placeholder="Enter your name"
+            aria-label="your name"
+            required
+          />
+
+          <div class="form-row">
+            <input
+              type="text"
+              name="id"
+              placeholder="ID Number"
+              aria-label="ID Number"
+              required
+            />
+
+            <select name="role" aria-label="selected role" class="role">
+              <option value="" selected disabled>Select role</option>
+              <option value="student">Student</option>
+              <option value="teacher">Teacher</option>
+              <option value="assistant">Lab Assistant</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+
+          <input
+            type="email"
+            name="email"
+            placeholder="Enter your institutional email"
+            aria-label="your email"
+            required
+          />
+
+          <input
+            type="password"
+            name="password"
+            placeholder="Enter your password"
+            aria-label="password"
+            required
+          />
+
+          <input
+            type="password"
+            name="confirm-password"
+            placeholder="Confirm your password"
+            aria-label="Confirm password"
+            required
+          />
+
+
+        </form>
+      </section>
     </div>
-</body>
+  </body>
 </html>
