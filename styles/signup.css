@@ -20,3 +20,51 @@ body{
     width: min(560px, calc(100% - 40px));
     margin: 5px auto 50px;
 }
+
+.page-label{
+    height: 20px;
+    color: #b9b9b9;
+    font-size: 11px;
+}
+
+.hero {
+    position: relative;
+
+    width: 100%;
+    min-height: 100vh;
+
+    overflow: hidden;
+
+    background-image:
+        linear-gradient(
+            rgba(25, 25, 48, 0.32),
+            rgba(25, 25, 48, 0.12)
+        ),
+        url("../images/iict_corridor.jpeg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.welcome{
+    position: absolute;
+    top: 24px;
+    right: 30px;
+    text-align: right;
+
+    text-align: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.welcome p{
+    margin: 0 0 7px;
+    font-size: 12px;
+}
+
+.welcome h1{
+    margin: 0;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 24px;
+    font-weight: 700;
+}
+
