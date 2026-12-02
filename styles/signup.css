@@ -2,229 +2,270 @@
     box-sizing: border-box;
 }
 
-:root{
-    --card-bg: #25263a;
-    --accent: #08c9c9;
+:root {
+    --card-bg: rgba(35, 37, 54, 0.94);
+    --accent: #0ad4cb;
+    --accent-hover: #00bfb7;
     --text: #ffffff;
+    --text-muted: #d5d7e2;
+    --input-text: #25263a;
+    --placeholder: #6b6b76;
 }
 
-body{
+body {
     margin: 0;
     min-height: 100vh;
-    background: #f5f5f5;
-    font-family: Arial, Helvetica, sans-serif;
+    background: #1b1d2e;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
     color: var(--text);
 }
 
-.page{
-    width: min(560px, calc(100% - 40px));
-    margin: 5px auto 50px;
+.page {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
 }
 
-.page-label{
-    height: 20px;
-    color: #b9b9b9;
-    font-size: 11px;
+.page-label {
+    display: none;
 }
 
 .hero {
     position: relative;
-
     width: 100%;
     min-height: 100vh;
-
     overflow: hidden;
-
     background-image:
         linear-gradient(
-            rgba(25, 25, 48, 0.32),
-            rgba(25, 25, 48, 0.12)
+            180deg,
+            rgba(22, 24, 46, 0.48) 0%,
+            rgba(22, 24, 46, 0.16) 55%,
+            rgba(22, 24, 46, 0.30) 100%
         ),
         url("../images/iict_corridor.jpeg");
-
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
 }
 
-.welcome{
+.welcome {
     position: absolute;
-    top: 24px;
-    right: 30px;
+    top: 52px;
+    right: 44px;
     text-align: right;
-
-    text-align: 0 1px 4px rgba(0, 0, 0, 0.35);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
 }
 
-.welcome p{
-    margin: 0 0 7px;
-    font-size: 12px;
-}
-
-.welcome h1{
-    margin: 0;
-    font-family: Georgia, 'Times New Roman', Times, serif;
-    font-size: 24px;
-    font-weight: 700;
-}
-
-.signup-card{
-    position: absolute;
-    top: 85px;
-    left: 50px;
-
-    width: 210px;
-    padding: 15px 22px 13px;
-
-    border: 1px solid rgba(255, 255, 255, 0.23);
-    border-radius: 20px;
-    background: var(--card-bg);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-}
-
-.signup-card h2{
-    margin: 0 0 12px;
+.welcome p {
+    margin: 0 0 8px;
     font-size: 18px;
-    line-height: 1.2;
-    font-weight: 600;
+    font-weight: 400;
+    letter-spacing: 0.3px;
+    color: rgba(255, 255, 255, 0.92);
 }
 
-.signup-card>input, 
-.form-row input, 
-.form-row select{
+.welcome h1 {
+    margin: 0;
+    font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+    font-size: clamp(28px, 3.2vw, 44px);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    line-height: 1.1;
+}
+
+.signup-card {
+    position: absolute;
+    top: 54%;
+    left: clamp(28px, 6.5vw, 90px);
+    transform: translateY(-50%);
+
+    width: min(390px, calc(100% - 40px));
+    padding: 32px 34px 26px;
+
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 30px;
+    background: var(--card-bg);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+}
+
+.signup-card h2 {
+    margin: 0 0 22px;
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.signup-card > input,
+.form-row input,
+.form-row select {
     width: 100%;
-    height: 24px;
+    height: 44px;
     min-width: 0;
 
-    padding: 0 8px;
+    padding: 0 16px;
     border: 0;
-    border-radius: 9px;
-    outline: #343443;
+    border-radius: 13px;
+    outline: none;
+    background-color: #ffffff;
+    color: var(--input-text);
 
-    font: 8px Arial, Helvetica, sans-serif;
+    font-family: inherit;
+    font-size: 13.5px;
 }
 
-.signup-card>input{
+.signup-card > input:focus,
+.form-row input:focus,
+.form-row select:focus {
+    box-shadow: 0 0 0 2px var(--accent);
+}
+
+.signup-card > input {
     display: block;
-    margin-bottom: 4px;
+    margin-bottom: 12px;
 }
 
-.signup-card input::placeholder{
-    color:  #5e5d68;
+.signup-card input::placeholder {
+    color: var(--placeholder);
     opacity: 1;
 }
 
-.form-row{
+.form-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 7px;
-    margin-bottom: 4px;
+    gap: 12px;
+    margin-bottom: 12px;
 }
 
-.form-row select{
+.form-row select {
+    cursor: pointer;
+    color: var(--placeholder);
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 34px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%234a4b57' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+}
+
+.form-row select:valid {
+    color: var(--input-text);
+}
+
+.terms {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0 18px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.terms input {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    border-radius: 4px;
+    accent-color: var(--accent);
     cursor: pointer;
 }
 
-.terms{
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    margin: 7px 0;
-    font-size: 7px;
+a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
 }
 
-.terms input{
-    width: 9px;
-    height: 9px;
-    margin: 0;
-    accent-color: var(--accent);
+.terms a {
+    color: #ffffff;
 }
 
-a{
+button {
+    width: 100%;
+    height: 48px;
+    border: 0;
+    border-radius: 15px;
+    background: var(--accent);
+    color: #1c2030;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+button:hover {
+    background: var(--accent-hover);
+}
+
+button:active {
+    transform: scale(0.99);
+}
+
+.login-text {
+    margin: 18px 0 0;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--text-muted);
+}
+
+.login-text a {
     color: var(--accent);
     text-decoration: underline;
 }
 
-button{
-    width: 100%;
-    height: 27px;
-    border: 0;
-    border-radius: 10px;
-    background: var(--accent);
-    color: #111827;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-button:hover{
-    background: #00b9b9;
-}
-
-.login-text{
-    margin: 10px 0 0;
-    text-align: center;
-    font-size: 7px;
-    color: #e8e8ee;
-}
-
-.login-text a{
-    text-decoration: underline;
-}
-
-
-@media (max-width: 520px) {
-
-    .page {
-        width: calc(100% - 24px);
-    }
-
+@media (max-width: 768px) {
     .hero {
-        min-height: 560px;
-        background-position: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 28px 18px 36px;
+        gap: 28px;
     }
 
     .welcome {
-        top: 25px;
-        right: 18px;
-    }
-
-    .welcome h1 {
-        font-size: clamp(18px, 5vw, 24px);
+        position: static;
+        width: 100%;
+        text-align: right;
     }
 
     .signup-card {
-        top: 120px;
-        left: 50%;
+        position: static;
+        transform: none;
+        width: min(390px, 100%);
+        padding: 28px 24px 24px;
+    }
+}
 
-        width: min(260px, calc(100% - 32px));
+@media (max-width: 480px) {
+    .welcome p {
+        font-size: 14px;
+    }
 
-        transform: translateX(-50%);
-        padding: 18px 22px;
+    .welcome h1 {
+        font-size: 26px;
+    }
+
+    .signup-card {
+        border-radius: 24px;
+        padding: 24px 20px 20px;
+    }
+
+    .signup-card h2 {
+        font-size: 24px;
+        margin-bottom: 18px;
     }
 
     .signup-card > input,
     .form-row input,
     .form-row select {
-        height: 30px;
-        font-size: 10px;
-    }
-
-    .terms {
-        font-size: 9px;
-    }
-
-    .terms input {
-        width: 11px;
-        height: 11px;
+        height: 42px;
+        font-size: 13px;
     }
 
     button {
-        height: 34px;
-        font-size: 14px;
-    }
-
-    .login-text {
-        font-size: 9px;
+        height: 46px;
+        font-size: 16px;
     }
 }
